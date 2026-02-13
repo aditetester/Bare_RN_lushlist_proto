@@ -20,5 +20,23 @@ allprojects {
   }
 }
 
+subprojects {
+    configurations.all {
+        resolutionStrategy.dependencySubstitution {
+            substitute module('com.yqritc:android-scalablevideoview:1.0.4') using module('com.github.jayshah123:Android-ScalableVideoView:v1.0.4')
+        }
+    }
+}
+
 apply plugin: "expo-root-project"
 apply plugin: "com.facebook.react.rootproject"
+
+tasks.register("startApi", Exec) {
+    workingDir rootProject.projectDir
+    def os = org.gradle.internal.os.OperatingSystem.current()
+    if (os.isWindows()) {
+        commandLine "powershell", "-Command", "Start-Process node -ArgumentList 'service' -WindowStyle Hidden"
+    } else {
+        commandLine "sh", "-c", "nohup node service >/dev/null 2>&1 &"
+    }
+}
